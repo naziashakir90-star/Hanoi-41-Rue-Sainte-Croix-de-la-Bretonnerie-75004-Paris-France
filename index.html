@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanoi – Authentic Vietnamese Restaurant Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3a2a;
+    --green-mid: #2d5a3d;
+    --green-light: #4a8c5c;
+    --green-pale: #c8dfc8;
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d4;
+    --red-accent: #b5341a;
+    --red-light: #e8472b;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --text-dark: #1a1a14;
+    --text-mid: #3d3d30;
+    --text-light: #7a7a6a;
+    --white: #fefefe;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: transparent;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26,58,42,0.97);
+    box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600;
+    color: var(--white); letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.88); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(160deg, rgba(26,58,42,0.82) 0%, rgba(26,58,42,0.55) 50%, rgba(181,52,26,0.35) 100%),
+      url('https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, transparent 40%, rgba(0,0,0,0.4) 100%);
+  }
+  .hero-ornament {
+    position: absolute; top: 15%; right: 8%;
+    width: 280px; height: 280px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    animation: rotate-slow 30s linear infinite;
+  }
+  .hero-ornament::before {
+    content: '';
+    position: absolute; inset: 15px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 50%;
+  }
+  @keyframes rotate-slow { to { transform: rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem;
+    max-width: 800px;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold-light); font-weight: 500;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 1.2s 0.2s ease both;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '—'; margin: 0 0.7rem; opacity: 0.6;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 300; line-height: 0.95;
+    color: var(--white); letter-spacing: -0.01em;
+    animation: fadeUp 1.2s 0.3s ease both;
+  }
+  h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-tagline {
+    font-size: 1.05rem; color: rgba(255,255,255,0.78);
+    margin: 1.8rem auto 2.8rem; max-width: 480px;
+    font-weight: 300; line-height: 1.7;
+    animation: fadeUp 1.2s 0.45s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1.2s 0.6s ease both;
+  }
+  .btn-primary {
+    background: var(--red-accent); color: var(--white);
+    padding: 0.9rem 2.4rem; border: none; cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 600; text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 0.9rem 2.4rem; border: 1px solid rgba(255,255,255,0.45);
+    cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); background: rgba(201,168,76,0.1); }
+
+  .hero-rating {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 0.8rem;
+    color: rgba(255,255,255,0.75); font-size: 0.82rem;
+    animation: fadeUp 1.2s 0.75s ease both;
+  }
+  .stars { color: var(--gold-light); letter-spacing: 0.05em; }
+  .scroll-hint {
+    position: absolute; bottom: 1.5rem; right: 4rem;
+    writing-mode: vertical-rl; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    animation: fadeUp 1.2s 1s ease both;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--red-accent); font-weight: 600; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 300; line-height: 1.1; color: var(--green-deep);
+  }
+  .section-title em { font-style: italic; }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1.5rem 0 2rem;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-visual { position: relative; }
+  .about-img-main {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    display: block;
+  }
+  .about-img-inset {
+    position: absolute; bottom: -2rem; right: -2rem;
+    width: 55%; aspect-ratio: 1;
+    object-fit: cover;
+    border: 6px solid var(--white);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .about-badge {
+    position: absolute; top: 2rem; left: -2rem;
+    background: var(--green-deep); color: var(--white);
+    padding: 1.5rem; text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  .about-badge .big { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--gold-light); display: block; }
+  .about-badge .sm { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; }
+  .about-text p {
+    font-size: 1.02rem; line-height: 1.85; color: var(--text-mid);
+    margin-bottom: 1.2rem; font-weight: 300;
+  }
+  .about-stats {
+    display: flex; gap: 3rem; margin-top: 2.5rem;
+    padding-top: 2.5rem; border-top: 1px solid var(--cream-dark);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--green-deep);
+    display: block; line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-top: 0.3rem; }
+
+  /* ─── MENU ─── */
+  #menu { background: var(--cream); }
+  .menu-header { text-align: center; max-width: 500px; margin: 0 auto 4rem; }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+  }
+  .menu-card {
+    background: var(--white); overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+  }
+  .menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+  }
+  .menu-card-img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    display: block;
+    transition: transform 0.6s;
+  }
+  .menu-card:hover .menu-card-img { transform: scale(1.06); }
+  .menu-card-img-wrap { overflow: hidden; }
+  .menu-card-body { padding: 1.5rem; }
+  .menu-card-tag {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red-accent); font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .menu-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--green-deep);
+    margin-bottom: 0.5rem;
+  }
+  .menu-card p { font-size: 0.83rem; color: var(--text-light); line-height: 1.6; margin-bottom: 1rem; }
+  .menu-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); font-weight: 400; }
+
+  /* ─── EXPERIENCE ─── */
+  #experience {
+    background: var(--green-deep);
+    color: var(--white);
+    position: relative; overflow: hidden;
+  }
+  #experience::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  #experience .section-title { color: var(--cream); }
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 4rem; position: relative; z-index: 1;
+  }
+  .exp-card {
+    padding: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .exp-card:hover { border-color: var(--gold); background: rgba(255,255,255,0.04); }
+  .exp-icon { font-size: 2rem; margin-bottom: 1.5rem; }
+  .exp-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .exp-card p { font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.6); font-weight: 300; }
+
+  /* ─── GALLERY ─── */
+  #gallery { background: var(--white); padding-bottom: 0; }
+  .gallery-header { max-width: 600px; margin-bottom: 3rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(2, 260px);
+    gap: 6px;
+  }
+  .gal-item { overflow: hidden; }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s; }
+  .gal-item:hover img { transform: scale(1.08); }
+  .gal-1 { grid-column: 1 / 6; grid-row: 1 / 3; }
+  .gal-2 { grid-column: 6 / 9; grid-row: 1 / 2; }
+  .gal-3 { grid-column: 9 / 13; grid-row: 1 / 2; }
+  .gal-4 { grid-column: 6 / 10; grid-row: 2 / 3; }
+  .gal-5 { grid-column: 10 / 13; grid-row: 2 / 3; }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: var(--cream-dark); }
+  .reviews-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+  .rating-big {
+    display: flex; align-items: center; gap: 2rem;
+  }
+  .rating-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300; color: var(--green-deep); line-height: 1;
+  }
+  .rating-breakdown { display: flex; flex-direction: column; gap: 0.35rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.7rem; font-size: 0.78rem; }
+  .bar-track { width: 120px; height: 5px; background: var(--cream); border-radius: 10px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--gold); border-radius: 10px; }
+  .review-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .review-card {
+    background: var(--white); padding: 2rem;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .review-card:hover { border-color: var(--gold); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; }
+  .review-text { font-size: 0.9rem; line-height: 1.8; color: var(--text-mid); font-style: italic; margin-bottom: 1.5rem; font-weight: 300; }
+  .reviewer { display: flex; align-items: center; gap: 0.8rem; }
+  .reviewer-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    object-fit: cover;
+  }
+  .reviewer-name { font-size: 0.85rem; font-weight: 600; color: var(--green-deep); }
+  .reviewer-date { font-size: 0.72rem; color: var(--text-light); }
+
+  /* ─── CTA BANNER ─── */
+  #cta {
+    background:
+      linear-gradient(135deg, rgba(26,58,42,0.92) 0%, rgba(45,90,61,0.92) 100%),
+      url('https://images.unsplash.com/photo-1576577445504-6af96477db52?w=1400&q=80') center/cover;
+    color: var(--white); text-align: center;
+    padding: 7rem 4rem;
+  }
+  #cta .section-title { color: var(--white); margin: 0 auto; }
+  #cta p { max-width: 500px; margin: 1.5rem auto 2.5rem; color: rgba(255,255,255,0.7); line-height: 1.8; font-size: 1rem; font-weight: 300; }
+  #cta .hero-ctas { justify-content: center; }
+
+  /* ─── LOCATION ─── */
+  #location {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch;
+    padding: 0;
+  }
+  .location-info { padding: 6rem 5rem; }
+  .location-info .section-label { margin-top: 0; }
+  .location-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+  .loc-icon {
+    width: 44px; height: 44px; background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .loc-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.25rem; }
+  .loc-value { font-size: 0.95rem; color: var(--text-dark); font-weight: 400; }
+  .map-embed { height: 100%; min-height: 450px; }
+  .map-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--green-deep); color: rgba(255,255,255,0.65);
+    padding: 4rem;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-brand .nav-logo { font-size: 2rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 1.2rem; font-weight: 600;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .social-links { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .social-link:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .footer-bottom {
+    max-width: 1200px; margin: 3rem auto 0;
+    padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem;
+  }
+
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 2rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-img-inset, .about-badge { display: none; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .exp-grid { grid-template-columns: 1fr; }
+    .review-cards { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gal-1, .gal-2, .gal-3, .gal-4, .gal-5 { grid-column: auto; grid-row: auto; height: 200px; }
+    #location { grid-template-columns: 1fr; }
+    .map-embed { min-height: 300px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .reviews-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <span class="nav-logo">Ha<em style="font-style:italic;color:var(--gold-light)">noi</em></span>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Visit Us</a></li>
+  </ul>
+  <a href="#cta" class="btn-primary" style="font-size:0.75rem;padding:0.65rem 1.6rem;">Reserve Table</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Paris · Since 2010</span>
+    <h1>Ha<em>noi</em></h1>
+    <p class="hero-tagline">Authentic Vietnamese Flavors in the Heart of Paris — where tradition meets the art of fine dining</p>
+    <div class="hero-ctas">
+      <a href="#cta" class="btn-primary">Order Now</a>
+      <a href="#menu" class="btn-outline">View Menu</a>
+    </div>
+  </div>
+  <div class="hero-rating">
+    <span class="stars">★★★★★</span>
+    <span>4.4 / 5 &nbsp;·&nbsp; 638 Reviews on Google</span>
+  </div>
+  <span class="scroll-hint">Scroll to explore</span>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80" alt="Vietnamese cuisine" />
+    <img class="about-img-inset" src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80" alt="Fresh herbs" />
+    <div class="about-badge">
+      <span class="big">4.4★</span>
+      <span class="sm">638 Reviews</span>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">A <em>Taste</em> of<br>Vietnam in Paris</h2>
+    <div class="divider"></div>
+    <p>Hanoi is a highly-rated Vietnamese restaurant nestled in the vibrant Le Marais district of Paris. We bring the soul of Vietnamese culinary tradition to the French capital — every bowl of pho simmered for hours, every spring roll wrapped with care and intention.</p>
+    <p>Our dishes are crafted from fresh, seasonal ingredients sourced daily. We believe food is memory, culture, and love — and that belief infuses every plate that leaves our kitchen.</p>
+    <p>Located at the heart of the 4th arrondissement, Hanoi has become a beloved destination for locals and visitors alike who seek genuine Vietnamese flavors in an elegant, welcoming setting.</p>
+    <div class="about-stats">
+      <div>
+        <span class="stat-num">14+</span>
+        <span class="stat-label">Years of Service</span>
+      </div>
+      <div>
+        <span class="stat-num">638</span>
+        <span class="stat-label">Happy Reviews</span>
+      </div>
+      <div>
+        <span class="stat-num">40+</span>
+        <span class="stat-label">Signature Dishes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <p class="section-label">Our Menu</p>
+    <h2 class="section-title">Dishes <em>Crafted</em><br>with Tradition</h2>
+    <div class="divider" style="margin: 1.5rem auto 0;"></div>
+  </div>
+  <div class="menu-grid">
+
+    <div class="menu-card reveal">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1608500218807-4d90a2f1b5eb?w=600&q=80" alt="Pho" />
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-card-tag">Signature</p>
+        <h3>Phở Bò</h3>
+        <p>Slow-simmered bone broth with rice noodles, tender beef slices, fresh herbs, lime and bean sprouts.</p>
+        <span class="menu-price">€13.50</span>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1600335895229-6e75511892c8?w=600&q=80" alt="Banh Mi" />
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-card-tag">Street Classic</p>
+        <h3>Bánh Mì</h3>
+        <p>Crispy French baguette filled with pâté, pickled daikon, fresh coriander, jalapeño and your choice of protein.</p>
+        <span class="menu-price">€9.00</span>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80" alt="Spring Rolls" />
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-card-tag">Starter</p>
+        <h3>Gỏi Cuốn</h3>
+        <p>Delicate rice paper rolls with tiger prawns, vermicelli, fresh mint, lettuce and hoisin-peanut dipping sauce.</p>
+        <span class="menu-price">€8.50</span>
+      </div>
+    </div>
+
+    <div class="menu-card reveal">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80" alt="Rice dish" />
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-card-tag">Main</p>
+        <h3>Cơm Tấm</h3>
+        <p>Broken jasmine rice topped with caramelized pork chop, shredded pork skin, steamed egg cake and fish sauce.</p>
+        <span class="menu-price">€14.00</span>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:3rem;" class="reveal">
+    <a href="#" class="btn-primary" style="display:inline-block;">View Full Menu</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="section-label" style="color:var(--gold-light);">The Experience</p>
+    <h2 class="section-title" style="color:var(--white);max-width:500px;">Where Every Detail<br><em>Tells a Story</em></h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--gold-light),transparent);"></div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-icon">🌿</div>
+        <h3>Farm-Fresh Herbs</h3>
+        <p>We source Vietnamese herbs — thai basil, perilla, sawtooth coriander — from specialist growers daily. Freshness is non-negotiable at Hanoi.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🍜</div>
+        <h3>Ancestral Recipes</h3>
+        <p>Our pho broth simmers for 12+ hours using traditional Northern Vietnamese techniques passed down through generations. Patience is the secret ingredient.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">⚖️</div>
+        <h3>Balanced Flavours</h3>
+        <p>Vietnamese cuisine is the art of equilibrium — sour, sweet, salty, umami. Our chefs obsess over harmony so every bite is complete.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🏮</div>
+        <h3>Warm Atmosphere</h3>
+        <p>Soft lantern light, reclaimed wood and subtle incense create an intimate ambiance that transports you to the streets of old Hanoi.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🥢</div>
+        <h3>Artisan Craft</h3>
+        <p>From hand-folded dumplings to house-made rice papers, we take pride in preparing every element in-house with care and precision.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🇻🇳</div>
+        <h3>Cultural Connection</h3>
+        <p>More than a meal, dining at Hanoi is a cultural journey. We celebrate Vietnamese heritage through food, design and warm hospitality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding-bottom:0;">
+  <div class="gallery-header reveal" style="padding:0 0 0 0;max-width:1200px;margin:0 auto;">
+    <p class="section-label">Gallery</p>
+    <h2 class="section-title">A Feast <em>for</em><br>the Eyes</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid" style="margin-top:2rem;">
+    <div class="gal-item gal-1">
+      <img src="https://images.unsplash.com/photo-1631209121751-6b96a47d4b9b?w=800&q=80" alt="Restaurant interior" />
+    </div>
+    <div class="gal-item gal-2">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=80" alt="Pho bowl" />
+    </div>
+    <div class="gal-item gal-3">
+      <img src="https://images.unsplash.com/photo-1601314167099-232775b3d6fd?w=800&q=80" alt="Spring rolls" />
+    </div>
+    <div class="gal-item gal-4">
+      <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80" alt="Fresh herbs" />
+    </div>
+    <div class="gal-item gal-5">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=80" alt="Noodle dish" />
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="reviews-header reveal">
+      <div>
+        <p class="section-label">Guest Reviews</p>
+        <h2 class="section-title">What Our Guests<br><em>Are Saying</em></h2>
+      </div>
+      <div class="rating-big">
+        <span class="rating-num">4.4</span>
+        <div>
+          <div style="color:var(--gold);font-size:1.2rem;margin-bottom:0.5rem;">★★★★☆</div>
+          <div style="font-size:0.82rem;color:var(--text-light);margin-bottom:1rem;">Based on 638 Google Reviews</div>
+          <div class="rating-breakdown">
+            <div class="bar-row"><span style="width:1rem;">5★</span><div class="bar-track"><div class="bar-fill" style="width:66%;"></div></div><span style="color:var(--text-light);">419</span></div>
+            <div class="bar-row"><span style="width:1rem;">4★</span><div class="bar-track"><div class="bar-fill" style="width:19%;background:var(--green-light)"></div></div><span style="color:var(--text-light);">122</span></div>
+            <div class="bar-row"><span style="width:1rem;">3★</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--gold);"></div></div><span style="color:var(--text-light);">49</span></div>
+            <div class="bar-row"><span style="width:1rem;">2★</span><div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--red-accent);"></div></div><span style="color:var(--text-light);">24</span></div>
+            <div class="bar-row"><span style="width:1rem;">1★</span><div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--red-accent);"></div></div><span style="color:var(--text-light);">24</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="review-cards">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The pho is extraordinary — the broth has incredible depth and richness. This is easily the best Vietnamese food I've had outside of Vietnam. The ambiance is so cosy and the staff are genuinely lovely."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://i.pravatar.cc/100?img=12" alt="Sophie" />
+          <div>
+            <div class="reviewer-name">Sophie M.</div>
+            <div class="reviewer-date">March 2025 · Paris Local</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Went here on a whim and it became the highlight of our Paris trip! The bánh mì is perfectly crispy, the spring rolls are fresh and light. Everything tastes homemade and authentic. We'll be back."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://i.pravatar.cc/100?img=25" alt="Marco" />
+          <div>
+            <div class="reviewer-name">Marco T.</div>
+            <div class="reviewer-date">January 2025 · Visitor from Milan</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"A hidden gem in Le Marais. The beef pho with fresh herbs is warming and deeply satisfying. The décor feels genuinely Vietnamese — not touristy. Perfect for a quiet lunch or a cosy dinner."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://i.pravatar.cc/100?img=47" alt="Camille" />
+          <div>
+            <div class="reviewer-name">Camille R.</div>
+            <div class="reviewer-date">February 2025 · Paris</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="reveal">
+    <p class="section-label" style="color:var(--gold-light);">Join Us</p>
+    <h2 class="section-title" style="text-align:center;">Reserve Your Table<br><em>Tonight</em></h2>
+    <p>Whether it's an intimate dinner, a family gathering or a solo escape — your table at Hanoi awaits. Experience the warmth of Vietnamese hospitality in the heart of Paris.</p>
+    <div class="hero-ctas">
+      <a href="tel:+33140000000" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-outline">Order Online</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" style="padding:0;">
+  <div class="location-info reveal">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Visit <em>Hanoi</em><br>in Le Marais</h2>
+    <div class="divider"></div>
+    <div class="location-detail">
+      <div class="loc-icon">📍</div>
+      <div>
+        <p class="loc-label">Address</p>
+        <p class="loc-value">41 Rue Sainte-Croix de la Bretonnerie<br>75004 Paris, France</p>
+      </div>
+    </div>
+    <div class="location-detail">
+      <div class="loc-icon">🕐</div>
+      <div>
+        <p class="loc-label">Opening Hours</p>
+        <p class="loc-value">Mon – Fri: 11:30 – 22:30<br>Sat – Sun: 12:00 – 23:00</p>
+      </div>
+    </div>
+    <div class="location-detail">
+      <div class="loc-icon">📞</div>
+      <div>
+        <p class="loc-label">Phone</p>
+        <p class="loc-value">+33 1 XX XX XX XX</p>
+      </div>
+    </div>
+    <div class="location-detail">
+      <div class="loc-icon">✉️</div>
+      <div>
+        <p class="loc-label">Email</p>
+        <p class="loc-value">bonjour@hanoi-paris.fr</p>
+      </div>
+    </div>
+    <a href="https://www.google.com/maps/place/Hanoi/@48.8588265,2.354023" target="_blank" class="btn-primary" style="display:inline-block;margin-top:1rem;">Get Directions</a>
+  </div>
+  <div class="map-embed">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.0!2d2.354023!3d48.858827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e6701d52d6c7f5%3A0x31f5d5f9a3b5f61d!2s41+Rue+Sainte-Croix+de+la+Bretonnerie%2C+75004+Paris%2C+France!5e0!3m2!1sen!2sfr!4v1680000000000!5m2!1sen!2sfr"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Hanoi Restaurant Location">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="nav-logo">Ha<em style="font-style:italic;color:var(--gold-light)">noi</em></span>
+      <p>Authentic Vietnamese cuisine in the heart of Paris. Every dish is a journey; every bite a memory.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">tw</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#location">Directions</a></li>
+        <li><a href="#cta">Reservations</a></li>
+        <li><a href="#">Private Events</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">+33 1 XX XX XX XX</a></li>
+        <li><a href="#">bonjour@hanoi-paris.fr</a></li>
+        <li><a href="#">41 Rue Sainte-Croix</a></li>
+        <li><a href="#">75004 Paris, France</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Hanoi Restaurant Paris. All rights reserved.</span>
+    <span>Designed with ♥ for authentic Vietnamese cuisine</span>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
